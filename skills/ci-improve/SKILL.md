@@ -27,6 +27,13 @@ startup, and running two stages. If that floor is close to or above the user's
 target, leaf tuning alone cannot reach it—plan structural pipeline levers up
 front.
 
+Also check **test-surface tax**: what share of repository LOC is test code, how
+many of those tests actually run in PR/merge-queue CI, whether typecheck/lint
+compiles unexecuted tests, whether pre-commit hooks run slow unit tests, and
+whether nightly test workflows are permanently red and unmonitored. When dead
+test bloat dominates checkout, typecheck, or local commit latency, use the
+companion `test-prune` skill (requires explicit owner approval).
+
 Pick the bottleneck from that trace. Read its callers, inputs, outputs, and
 consumers before changing it. Save the baseline and raw samples without secrets
 or user data.
