@@ -52,8 +52,9 @@ Reads only; nothing changes until you say so.
 Use the ci-improve skill. Audit this repo's CI:
 1. Use gh to pull the last 200+ merged PRs (pairing PR checks and merge-queue runs, counting overlap once) and report mean, median, P90, and P95 split into queue wait, checkout, routing, job execution, and final gate wait.
 2. Compute the zero-work DAG floor by replaying those runs with every job set to 1 second, so we see what leaf tuning can and can't reach.
-3. Check whether remote caches actually replay tasks in build logs (not just cache-server hit counters).
-4. List the top leaf fixes and structural levers with file/line targets and replayed savings, separating anything that changes stage policy or costs more compute.
+3. Count which job finishes last in each run, then time every check inside the most frequent one.
+4. Check whether remote caches actually replay tasks in build logs (not just cache-server hit counters), and explain any zero hit rate.
+5. List the top leaf fixes and structural levers with file/line targets and replayed savings, separating anything that changes stage policy or costs more compute.
 Report first. Do not change anything.
 ```
 
@@ -91,6 +92,10 @@ skills/
     SKILL.md              # audit test sprawl, cut ~90% to a lean core, format-only hooks & honest timing
 docs/                     # charts used in this README
 ```
+
+## Credits
+
+Some `ci-improve` ideas (Perfetto traces, time budgets and breaking code on purpose to test selection) come from [Rajat Gupta's list of 59 CI/CD optimizations](https://x.com/0xRajat/status/2135684988943376757).
 
 ## License
 
